@@ -8,9 +8,11 @@ import { ProdutoInterface } from "@/interfaces"
 import { CarrinhoContext } from "@/contexts/CarrinhoContext"
 import { toast } from "react-toastify"
 import { converterMoeda } from "@/config/currency"
+import { Loading } from "@/components/loading/Loading"
 
 export default function Detalhes() {
   const [produto, setProduto] = useState<ProdutoInterface | null>(null)
+  const [loading, setLoading] = useState<boolean>(true)
 
   const { adicionarProduto } = useContext(CarrinhoContext)
 
@@ -32,14 +34,25 @@ export default function Detalhes() {
   useEffect(()=> {
     async function getProduto() {
       try {
+        setLoading(true)
         const response = await api.get(`/products/${id}`)
         setProduto(response.data)
       } catch(erro) {
         console.log(erro)
+      } finally {
+        setLoading(false)
       }
     }
     getProduto()
   }, [id])
+
+  if(loading) {
+    return (
+      <section className="detalhes">
+        <Loading />
+      </section>
+    )
+  }
 
   return (
     <section className="container detalhes">

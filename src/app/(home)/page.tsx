@@ -7,9 +7,11 @@ import { ProdutoInterface } from "@/interfaces"
 import api from "@/config/api"
 import { toast } from "react-toastify" 
 import { converterMoeda } from "@/config/currency"
+import { Loading } from "@/components/loading/Loading"
 
 export default function Home() {
   const [produtos, setProdutos] = useState<ProdutoInterface[]>()
+  const [loading, setLoading] = useState<boolean>(true)
 
   const router = useRouter()
 
@@ -21,6 +23,8 @@ export default function Home() {
       } catch(erro) {
         console.log(erro)
         toast.error("Erro ao abrir o produto")
+      } finally {
+        setLoading(false)
       }
     }
     getProdutos()
@@ -35,9 +39,17 @@ export default function Home() {
     }
   }
 
+  if(loading) {
+    return (
+      <section className="home">
+        <Loading/>
+      </section>
+    )
+  }
+
   return (
     <section className="home container">
-      { !produtos && (
+      { !produtos && !loading && (
         <p className="erro">Erro ao carregar os produtos!</p>
       ) }
       <div className="produtos">
