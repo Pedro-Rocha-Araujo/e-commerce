@@ -18,27 +18,38 @@ export default function Carrinho() {
           
           { itensCarrinho.map((item)=> {
             return (
-              <div key={item.id} className="item-carrinho">
+              <div key={item.id} className="" >
 
-                <div className="infos-produto">
-                  <img 
-                    src={item.cover} 
-                  />
-                  <span><strong>Valor: </strong> {converterMoeda(item.price)}</span>
-                </div>
+                <div className="item-carrinho">
 
-                <div className="infos-quantidade">
-                  <div className="botoes">
-                    <button onClick={()=>removerProduto(item)}>-</button>
-                    <span>{item.amount}</span>
-                    <button onClick={()=>adicionarProduto(item)}>+</button>
+                  <div className="infos-produto">
+                    <img 
+                      src={item.cover} 
+                    />
+                      <h3>{item.title}</h3>
                   </div>
-                  <span>
-                    <strong>Total: </strong>{converterMoeda(item.total)}
-                  </span>
+
+                  <div className="infos-quantidade">
+
+                    <span>
+                      <strong>Valor: </strong> {converterMoeda(item.price)}
+                    </span>
+
+                    <div className="botoes">
+                      <button onClick={()=>removerProduto(item)}>-</button>
+                      <span>{item.amount}</span>
+                      <button onClick={()=>adicionarProduto(item)}>+</button>
+                    </div>       
+
+                  </div>
+
                 </div>
 
-              </div>
+                <p className="subtotal">
+                  <strong>Subtotal: </strong>{converterMoeda(item.total)}
+                </p>
+               
+              </div> 
 
             )
           }) }

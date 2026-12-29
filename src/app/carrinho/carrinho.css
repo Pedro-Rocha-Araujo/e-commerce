@@ -9,46 +9,44 @@ section.carrinho h2 {
   margin: 1.5rem 0;
 }
 
+section.carrinho h3 {
+  font-size: clamp(0.9rem, 4vw, 1.05rem);
+}
+
 div.itens-carrinho {
   width: 100%;
   max-width: 980px;
-  display: flex;
-  flex-direction: column;
+  display: grid;
   align-items: center;
   border-radius: 0.6rem;
-  gap: 0.8rem;
+  gap: 1.5rem;
 }
 
 div.item-carrinho {
   background-color: #ddd;
   width: 100%;
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  padding: 0.5rem;
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.8rem 0.5rem;
   border-radius: 0.5rem;
   box-shadow: -2px 2px 2px 1px #0000004f;
 }
 
 div.infos-produto {
   display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
+  gap: 1rem;
 }
 
 div.infos-quantidade {
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
   gap: 0.4rem;
   align-items: end;
 }
 
-div.infos-quantidade span {
-  text-align: right;
-}
-
 div.item-carrinho img {
-  width: 80%;
+  width: 30%;
   max-width: 150px;
   border-radius: 0.5rem;
   aspect-ratio: 1/1;
@@ -67,6 +65,12 @@ div.botoes button {
   height: 1.5rem;
   color: #fff;
   background-color: #689195;
+}
+
+p.subtotal {
+  font-size: clamp(0.9rem, 3vw, 1.1rem);
+  padding-top: 0.5rem;
+  margin-left: 0.5rem
 }
 
 div.itens-carrinho-footer {
