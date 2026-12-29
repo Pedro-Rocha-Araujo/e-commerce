@@ -9,6 +9,7 @@ import { CarrinhoContext } from "@/contexts/CarrinhoContext"
 import { toast } from "react-toastify"
 import { converterMoeda } from "@/config/currency"
 import { Loading } from "@/components/loading/Loading"
+import { getProduct } from "@/actions/productActions"
 
 export default function Detalhes() {
   const [produto, setProduto] = useState<ProdutoInterface | null>(null)
@@ -32,18 +33,17 @@ export default function Detalhes() {
   }
 
   useEffect(()=> {
-    async function getProduto() {
-      try {
-        setLoading(true)
-        const response = await api.get(`/products/${id}`)
-        setProduto(response.data)
-      } catch(erro) {
-        console.log(erro)
-      } finally {
-        setLoading(false)
+    async function handleGetProduct() {
+      setLoading(true)
+      const response = await getProduct(Number(id))
+      if(!response.success) {
+        toast.error(response.message)
+        return
       }
+      setProduto(response.data)
+      setLoading(false)
     }
-    getProduto()
+    handleGetProduct()
   }, [id])
 
   if(loading) {
@@ -53,7 +53,7 @@ export default function Detalhes() {
       </section>
     )
   }
-
+  
   return (
     <section className="container detalhes">
       <img 
