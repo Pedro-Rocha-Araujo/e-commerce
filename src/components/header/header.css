@@ -1,4 +1,3 @@
-
 header {
   color: #fff;
   background-color: #689195;
@@ -14,7 +13,7 @@ header .container {
 header a {
   color: #fff;
   text-decoration: none;
-  font-size: clamp(1rem, 12vw, 2rem);
+  font-size: clamp(1rem, 10vw, 2rem);
 }
 
 div.carrinho {

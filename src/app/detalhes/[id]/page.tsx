@@ -51,7 +51,9 @@ export default function Detalhes() {
         <h3><strong>Valor:</strong> {converterMoeda(produto?.price!)}</h3>
         <i onClick={()=>adicionarItem()} className="fa-solid fa-cart-plus fa-lg"></i>
       </div>
-      <p>{produto?.description}</p>
+      <div className="descricao">
+        <p>{produto?.description}</p>
+      </div>
     </section>
   )
 }
