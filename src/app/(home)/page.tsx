@@ -4,10 +4,10 @@ import "./home.css"
 import { useEffect, useState } from "react"
 import { useRouter } from "next/navigation"
 import { ProdutoInterface } from "@/interfaces"
-import api from "@/config/api"
 import { toast } from "react-toastify" 
 import { converterMoeda } from "@/config/currency"
 import { Loading } from "@/components/loading/Loading"
+import { getProducts } from "@/actions/productActions"
 
 export default function Home() {
   const [produtos, setProdutos] = useState<ProdutoInterface[]>()
@@ -16,19 +16,17 @@ export default function Home() {
   const router = useRouter()
 
   useEffect(()=> {
-    async function getProdutos() {
-      try {
-        setLoading(true)
-        const response = await api.get("/products")
-        setProdutos(response.data)
-      } catch(erro) {
-        console.log(erro)
-        toast.error("Erro ao abrir o produto")
-      } finally {
-        setLoading(false)
+    async function handleGetProdutos() {
+      setLoading(true)
+      const response = await getProducts()
+      if(!response.success) {
+        toast.error(response.message)
+        return
       }
+      setProdutos(response.data)
+      setLoading(false)
     }
-    getProdutos()
+    handleGetProdutos()
   }, [])
 
   function mostrarDetalhes(id: number) {
