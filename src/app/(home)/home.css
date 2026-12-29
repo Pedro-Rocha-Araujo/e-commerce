@@ -7,17 +7,19 @@ section.home {
 
 div.produtos {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   align-items: stretch;
   gap: 1rem;
 }
 
 div.produto {
   position: relative;
+  box-sizing: border-box;
+  min-width: 0;
   background-color: #ddd;
   width: 100%;
   border-radius: 0.5rem;
-  padding: 0.6rem;  
+  padding: 0.6rem;
   box-shadow: -2px 2px 3px 1px #0000003f;
   transition: all 0.2s;
 }
@@ -28,9 +30,14 @@ div.produto:hover {
 }
 
 div.produto h3 {
+   font-weight: 600;
+  font-size: clamp(0.95rem, 4vw, 1rem);
   margin-top: 0.2rem;
-  line-height: 1.1rem;
-  min-height: calc(1.1rem * 2);
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  
 }
 
 div.produto .preco {

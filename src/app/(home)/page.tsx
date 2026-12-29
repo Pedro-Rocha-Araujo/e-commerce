@@ -18,6 +18,7 @@ export default function Home() {
   useEffect(()=> {
     async function getProdutos() {
       try {
+        setLoading(true)
         const response = await api.get("/products")
         setProdutos(response.data)
       } catch(erro) {
