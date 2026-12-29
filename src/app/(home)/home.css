@@ -7,7 +7,7 @@ section.home {
 
 div.produtos {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+  grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr;
   align-items: stretch;
   gap: 1rem;
 }
@@ -23,7 +23,7 @@ div.produto {
 }
 
 div.produto:hover {
-  transform: scale(1.015);
+  transform: scale(1.01);
   cursor: pointer;
 }
 
@@ -50,7 +50,13 @@ div.produto img {
   object-fit: cover;
 }
 
-@media screen and (max-width: 1320px) {
+@media screen and (max-width: 1600px) {
+  div.produtos {
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+  }
+}
+
+@media screen and (max-width: 1280px) {
   div.produtos {
     grid-template-columns: 1fr 1fr 1fr 1fr;
   }

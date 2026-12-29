@@ -20,3 +20,6 @@ O presente projeto foi um objeto de estudo pessoal do Hook useContext do React. 
 * React-toastify
 * Axios
 * Json-Server
+
+## Como usar:
+Na pasta raiz doo projeto, rode: npx json-server --watch db.json --port 4000
