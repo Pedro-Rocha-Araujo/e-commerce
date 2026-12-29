@@ -1,16 +1,15 @@
 'use client'
 
 import "./home.css"
-import { useEffect, useState, useContext } from "react";
-import { useRouter } from "next/navigation";
-import { CarrinhoContext } from "@/contexts/CarrinhoContext";
-import { ProdutoInterface } from "@/interfaces";
-import api from "@/config/api";
+import { useEffect, useState } from "react"
+import { useRouter } from "next/navigation"
+import { ProdutoInterface } from "@/interfaces"
+import api from "@/config/api"
+import { toast } from "react-toastify" 
+import { converterMoeda } from "@/config/currency"
 
 export default function Home() {
   const [produtos, setProdutos] = useState<ProdutoInterface[]>()
-
-  const { adicionarProduto } = useContext(CarrinhoContext)
 
   const router = useRouter()
 
@@ -21,6 +20,7 @@ export default function Home() {
         setProdutos(response.data)
       } catch(erro) {
         console.log(erro)
+        toast.error("Erro ao abrir o produto")
       }
     }
     getProdutos()
@@ -31,13 +31,14 @@ export default function Home() {
       router.push(`/detalhes/${id}`)
     } catch(erro) {
       console.log(erro)
+      toast.error("Erro ao encontrar o produto")
     }
   }
 
   return (
     <section className="home container">
       { !produtos && (
-        <p className="erro">Nenhum produto encontrado!</p>
+        <p className="erro">Erro ao carregar os produtos!</p>
       ) }
       <div className="produtos">
         { produtos?.map((produto)=> {
@@ -47,7 +48,7 @@ export default function Home() {
                 src={produto.cover} 
               />
               <h3>{produto.title}</h3>
-              <span className="preco">R$ {produto.price}</span>
+              <span className="preco"> {converterMoeda(produto.price)}</span>
             </div>
           )
         }) }

@@ -11,6 +11,7 @@ section.carrinho h2 {
 
 div.itens-carrinho {
   width: 100%;
+  max-width: 980px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -21,7 +22,6 @@ div.itens-carrinho {
 div.item-carrinho {
   background-color: #ddd;
   width: 100%;
-  max-width: 780px;
   display: flex;
   align-items: end;
   justify-content: space-between;
@@ -71,5 +71,9 @@ div.botoes button {
 
 div.itens-carrinho-footer {
   width: 100%;
-  max-width: 780px;
+  margin-top: 0.2rem;
+}
+
+span.total {
+  font-size: clamp(0.9rem, 4vw, 1.25rem);
 }

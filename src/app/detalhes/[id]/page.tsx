@@ -7,6 +7,7 @@ import "./detalhes.css"
 import { ProdutoInterface } from "@/interfaces"
 import { CarrinhoContext } from "@/contexts/CarrinhoContext"
 import { toast } from "react-toastify"
+import { converterMoeda } from "@/config/currency"
 
 export default function Detalhes() {
   const [produto, setProduto] = useState<ProdutoInterface | null>(null)
@@ -47,7 +48,7 @@ export default function Detalhes() {
         />
       <h2>{produto?.title}</h2>
       <div className="detalhes">
-        <h3><strong>Valor:</strong> R$ {produto?.price}</h3>
+        <h3><strong>Valor:</strong> {converterMoeda(produto?.price!)}</h3>
         <i onClick={()=>adicionarItem()} className="fa-solid fa-cart-plus fa-lg"></i>
       </div>
       <p>{produto?.description}</p>

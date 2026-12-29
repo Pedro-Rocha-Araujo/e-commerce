@@ -3,6 +3,7 @@
 import "./carrinho.css"
 import { useContext } from "react"
 import { CarrinhoContext } from "@/contexts/CarrinhoContext"
+import { converterMoeda } from "@/config/currency" 
 
 export default function Carrinho() {
   const { itensCarrinho, removerProduto, adicionarProduto, total } = useContext(CarrinhoContext)
@@ -23,7 +24,7 @@ export default function Carrinho() {
                   <img 
                     src={item.cover} 
                   />
-                  <span><strong>Valor: </strong>R$ {item.price}</span>
+                  <span><strong>Valor: </strong> {converterMoeda(item.price)}</span>
                 </div>
 
                 <div className="infos-quantidade">
@@ -32,7 +33,9 @@ export default function Carrinho() {
                     <span>{item.amount}</span>
                     <button onClick={()=>adicionarProduto(item)}>+</button>
                   </div>
-                  <span><strong>Total: </strong>R$ {item.total}</span>
+                  <span>
+                    <strong>Total: </strong>{converterMoeda(item.total)}
+                  </span>
                 </div>
 
               </div>
@@ -41,7 +44,7 @@ export default function Carrinho() {
           }) }
 
           <div className="itens-carrinho-footer">
-            <span className="total"><strong>Total:</strong> R$ {total}</span>
+            <span className="total"><strong>Total:</strong> {converterMoeda(total)}</span>
           </div>
 
         </div> 
