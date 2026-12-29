@@ -2,11 +2,14 @@
 
 import "./carrinho.css"
 import { useContext } from "react"
+import { useRouter } from "next/navigation"
 import { CarrinhoContext } from "@/contexts/CarrinhoContext"
 import { converterMoeda } from "@/config/currency" 
 
 export default function Carrinho() {
   const { itensCarrinho, removerProduto, adicionarProduto, total } = useContext(CarrinhoContext)
+
+  const router = useRouter()
 
   return (
     <section className="container carrinho">
@@ -25,8 +28,11 @@ export default function Carrinho() {
                   <div className="infos-produto">
                     <img 
                       src={item.cover} 
+                      onClick={()=> router.push(`/detalhes/${item.id}`)}
                     />
-                      <h3>{item.title}</h3>
+                    <h3 onClick={()=> router.push(`/detalhes/${item.id}`)}>
+                      {item.title}
+                    </h3>
                   </div>
 
                   <div className="infos-quantidade">

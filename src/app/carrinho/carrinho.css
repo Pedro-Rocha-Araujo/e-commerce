@@ -13,6 +13,11 @@ section.carrinho h3 {
   font-size: clamp(0.9rem, 4vw, 1.05rem);
 }
 
+section.carrinho h3:hover {
+  cursor: pointer;
+  text-decoration: underline;
+}
+
 div.itens-carrinho {
   width: 100%;
   max-width: 980px;
@@ -34,6 +39,7 @@ div.item-carrinho {
 
 div.infos-produto {
   display: flex;
+  align-items: start;
   gap: 1rem;
 }
 
@@ -50,6 +56,7 @@ div.item-carrinho img {
   max-width: 150px;
   border-radius: 0.5rem;
   aspect-ratio: 1/1;
+  cursor: pointer;
 }
 
 div.botoes {

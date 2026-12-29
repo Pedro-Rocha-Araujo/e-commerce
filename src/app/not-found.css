@@ -1,0 +1,18 @@
+div.not-found {
+  width: 98%;
+  margin: auto;
+  margin-top: 2rem;
+  display: grid;
+  justify-content: center;
+  text-align: center;
+}
+
+div.not-found p {
+  font-size: clamp(1rem, 3vw, 1.2rem);
+}
+
+div.not-found a {
+  color: #4c6466;
+  margin-top: 0.3rem;
+  font-size: clamp(1rem, 3vw, 1.2rem);
+}
