@@ -1,6 +1,7 @@
 import { useCarrinhoContext } from "@/contexts/CarrinhoContext" 
 import { converterMoeda } from "@/config/currency"
 import { FinishCardItem } from "./finish-card-item/FinishCardItem"
+import { toast } from "react-toastify" 
 import "./finish-card.css"
 
 interface FinishCardProps {
@@ -8,7 +9,13 @@ interface FinishCardProps {
 }
 
 export default function FinishCard({ closeCard }: FinishCardProps) {
-  const { itensCarrinho, total } = useCarrinhoContext()
+  const { itensCarrinho, finalizarPedido, total } = useCarrinhoContext()
+
+  function handleFinalizarPedido() {
+    finalizarPedido()
+    closeCard()
+    toast.success("Compra finalizada")
+  }
 
   return (
     <div className="background">
@@ -36,7 +43,7 @@ export default function FinishCard({ closeCard }: FinishCardProps) {
         <span>
           <strong>Total:</strong> {converterMoeda(total)}
         </span>
-        <button>Finalizar</button>
+        <button onClick={()=>handleFinalizarPedido()}>Finalizar</button>
       </div>
 
     </div>

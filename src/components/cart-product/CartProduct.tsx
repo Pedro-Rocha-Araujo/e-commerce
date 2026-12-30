@@ -3,7 +3,6 @@
 import { useRouter } from "next/navigation"
 import { converterMoeda } from "@/config/currency"
 import { Product } from "@/interfaces"
-import { useContext } from "react"
 import { useCarrinhoContext } from "@/contexts/CarrinhoContext" 
 import "./cart-product.css"
 

@@ -11,7 +11,8 @@ interface CarrinhoInterface {
   qtdCarrinho: number,
   adicionarProduto: (product: Product)=>void,
   removerProduto: (product: Product)=>void,
-  total: number
+  total: number,
+  finalizarPedido: ()=> void
 }
 
 interface CarrinhoProviderProps {
@@ -104,13 +105,19 @@ export function CarrinhoProvider({ children }: CarrinhoProviderProps ) {
     setTotal(total)
   }
 
+  function finalizarPedido() {
+    setItensCarrinho([])
+    setTotal(0)
+  }
+
   return (
     <CarrinhoContext.Provider value={{ 
       itensCarrinho, 
       qtdCarrinho: itensCarrinho.length,
       adicionarProduto,
       removerProduto,
-      total
+      total,
+      finalizarPedido
     }}>
       {children}
     </CarrinhoContext.Provider>

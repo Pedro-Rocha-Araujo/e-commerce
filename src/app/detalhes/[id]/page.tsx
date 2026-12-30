@@ -36,7 +36,7 @@ export default function Detalhes() {
       setLoading(true)
       const response = await getProduct(Number(id))
       if(!response.success) {
-        toast.error(response.message)
+        setLoading(false)
         return
       }
       setProduto(response.data)
