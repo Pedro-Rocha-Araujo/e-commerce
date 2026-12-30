@@ -18,11 +18,11 @@ section.detalhes h2 {
 section.detalhes h3 {
   font-weight: normal;
   width: 100%;
-  font-size: clamp(1.1rem, 3.5vw, 1.5rem);
+  font-size: clamp(1.1rem, 3.5vw, 1.4rem);
 }
 
 section.detalhes i {
-  font-size: clamp(1.3rem, 3.5vw, 1.5rem);
+  font-size: clamp(1.3rem, 3.5vw, 1.6rem);
   color: #000;
 }
 
@@ -47,7 +47,7 @@ section.detalhes img {
 
 section.detalhes div.descricao {
   width: 100%;
-  max-height: 8rem;
+  max-height: 10rem;
   overflow: auto;
 }
 

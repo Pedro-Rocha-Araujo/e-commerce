@@ -4,12 +4,26 @@ import "./carrinho.css"
 import { useCarrinhoContext } from "@/contexts/CarrinhoContext"
 import { converterMoeda } from "@/config/currency" 
 import { CardProduct } from "@/components/cart-product/CartProduct"
+import FinishCard from "@/components/finish-card/FinishCard"
+import { useState } from "react"
+import { Product } from "@/interfaces"
 
 export default function Carrinho() {
   const { itensCarrinho, total } = useCarrinhoContext()
+  const [openCard, setOpenCard] = useState<Product[] | null>(null)
+
+  function closeCard() {
+    setOpenCard(null)
+  }
 
   return (
     <section className="container carrinho">
+
+      { openCard && (
+        <FinishCard 
+          closeCard={closeCard}
+        />
+      ) }
 
       <h2> <i className="fa-solid fa-cart-shopping"></i> Carrinho</h2>
 
@@ -32,7 +46,7 @@ export default function Carrinho() {
               <strong>Total:</strong> {converterMoeda(total)}
             </span>
             
-            <button>
+            <button onClick={()=>setOpenCard(itensCarrinho)}>
               Finalizar
             </button>
           </div>

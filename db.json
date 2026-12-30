@@ -62,6 +62,13 @@
       "description": "O Headphone Ugreen Max 5c foi pensado para quem busca praticidade, conforto e uma experiência sonora mais envolvente no dia a dia. Com design over-ear e conexão sem fio, ele ajuda a acompanhar músicas, chamadas e momentos de entretenimento com mais liberdade de movimento. A tecnologia Bluetooth 5.0 contribui para uma conexão estável com dispositivos compatíveis, enquanto o modo mãos livres facilita atender ligações sem interromper a rotina. Os controles no próprio fone permitem reproduzir músicas, ajustar o volume, avançar faixas e gerenciar chamadas com mais agilidade.",
       "price": 270,
       "cover": "https://ugreendobrasil.com.br/wp-content/uploads/2026/08/12330_01.jpg"
+    },
+    {
+    "id": 10, 
+      "title": "Console Sony PlayStation 5 Edição Digital Slim, SSD 825GB, Controle DualSense, Astro's Playroom, Branco - CFI 2114B", 
+      "description": "O Console PlayStation®5 Edição Digital – 825GB representa a próxima geração de entretenimento digital interativo para o seu setup. Com o prático Design Slim, os jogadores contam com uma poderosa tecnologia de jogos concentrada em um console com design elegante e compacto, ideal para ser utilizado com o suporte vertical vendido separadamente ou na posição horizontal. Somado a isso, você pode manter todos os seus títulos favoritos prontos e esperando para você começar a jogar com o sistema de 825GB de Armazenamento em 825GB SSD integrado. Vale destacar que uma parte do SSD é reservada para o software do sistema e outras funções, portanto a capacidade disponível do SSD pode variar, operando com uma classificação indicativa Livre para todos os públicos com violência fantasiosa e interação de usuários.",
+      "price": 5000,
+      "cover": "https://images.kabum.com.br/produtos/fotos/1050570/console-playstation-5-edicao-digital-825gb_1782735933_gg.jpg"
     }
   ]
 }
