@@ -1,3 +1,7 @@
+section.loading {
+  margin-top: 2rem;
+}
+
 section.detalhes {
   margin-top: 1rem;
   max-width: 920px;

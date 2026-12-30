@@ -1,3 +1,7 @@
+section.loading {
+  margin-top: 2rem;
+}
+
 section.home {
   margin-top: 1rem;
   display: flex;

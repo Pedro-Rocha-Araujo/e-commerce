@@ -27,7 +27,7 @@ export default function Home() {
 
   if(loading) {
     return (
-      <section className="home">
+      <section className="loading">
         <Loading/>
       </section>
     )

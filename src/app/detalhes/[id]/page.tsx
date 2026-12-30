@@ -47,7 +47,7 @@ export default function Detalhes() {
 
   if(loading) {
     return (
-      <section className="detalhes">
+      <section className="loading">
         <Loading />
       </section>
     )
