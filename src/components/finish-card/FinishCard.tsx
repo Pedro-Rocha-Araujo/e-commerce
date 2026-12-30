@@ -1,5 +1,6 @@
 import { useCarrinhoContext } from "@/contexts/CarrinhoContext" 
 import { converterMoeda } from "@/config/currency"
+import { FinishCardItem } from "./finish-card-item/FinishCardItem"
 import "./finish-card.css"
 
 interface FinishCardProps {
@@ -15,29 +16,17 @@ export default function FinishCard({ closeCard }: FinishCardProps) {
       <div className="card-finish">
 
         <i onClick={()=>closeCard()} className="fa-solid fa-xmark"></i>
-        
+
         <h1>Finalizar sua compra</h1>
 
         <div className="items-card">
 
           { itensCarrinho.map((item)=> {
             return (
-              <div key={item.id} className="item-card">
-                <img 
-                  src={item.cover}
-                />
-
-                <div className="item-column center">
-                  <label>Qtd</label>
-                  <span>{item.amount}</span>
-                </div>
-
-                <div className="item-column right">
-                  <label>Preço</label>
-                  <span>{converterMoeda(item.price)}</span>
-                </div>
-
-              </div>
+              <FinishCardItem 
+                key={item.id}
+                item={item}
+              />
             )
           }) }
 

@@ -46,38 +46,6 @@ div.card-finish div.items-card::-webkit-scrollbar {
   display: none;
 }
 
-div.card-finish div.item-card {
-  display: flex;
-  justify-content: space-between;
-  border-bottom: 1px solid #1c1c1c38
-}
-
-div.card-finish div.item-card div.item-column {
-  display: grid;
-}
-
-div.card-finish div.item-card div.center {
-  text-align: center;
-}
-
-div.card-finish div.item-card div.right {
-  text-align: right;
-}
-
-div.card-finish div.item-card img {
-  width: 60px;
-  aspect-ratio: 1/1;
-}
-
-div.card-finish div.item-card label {
-  font-weight: 600;
-  font-size: clamp(0.9rem, 3vw, 1rem);
-}
-
-div.card-finish div.item-card span {
-  font-size: clamp(0.9rem, 3vw, 1rem);
-}
-
 div.card-finish button {
   color: #fff;
   background-color: #689195;
