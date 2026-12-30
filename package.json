@@ -4,8 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
+    "dev:api": "json-server --watch db.json --port 4000",
+    "start": "concurrently \"npm run dev\" \"npm run dev:api\"",
     "lint": "eslint"
   },
   "dependencies": {
@@ -21,6 +21,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "babel-plugin-react-compiler": "1.0.0",
+    "concurrently": "^10.1.0",
     "eslint": "^9",
     "eslint-config-next": "16.3.5",
     "typescript": "^5"
