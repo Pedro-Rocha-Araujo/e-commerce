@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation"
 import { converterMoeda } from "@/config/currency"
 import { Product } from "@/interfaces"
 import { useContext } from "react"
-import { CarrinhoContext } from "@/contexts/CarrinhoContext" 
+import { useCarrinhoContext } from "@/contexts/CarrinhoContext" 
 import "./cart-product.css"
 
 interface CardProductProps {
@@ -12,7 +12,7 @@ interface CardProductProps {
 }
 
 export function CardProduct({ product }: CardProductProps) {
-  const { removerProduto, adicionarProduto } = useContext(CarrinhoContext)
+  const { removerProduto, adicionarProduto } = useCarrinhoContext()
 
   const router = useRouter()
 

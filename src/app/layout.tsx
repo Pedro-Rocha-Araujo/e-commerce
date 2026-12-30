@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import Header from "@/components/header/Header";
 import "./globals.css";
-import CarrinhoProvider from "@/contexts/CarrinhoContext";
+import { CarrinhoProvider } from "@/contexts/CarrinhoContext";
 import { ToastContainer } from "react-toastify";
 
 export const metadata: Metadata = {

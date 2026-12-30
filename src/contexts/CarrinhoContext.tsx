@@ -1,6 +1,6 @@
 'use client'
 
-import { createContext } from "react";
+import { createContext, useContext } from "react";
 import { useState } from "react";
 import { ReactNode } from "react";
 import { toast } from "react-toastify";
@@ -20,7 +20,7 @@ interface CarrinhoProviderProps {
 
 export const CarrinhoContext = createContext({} as CarrinhoInterface) 
 
-function CarrinhoProvider({ children }: CarrinhoProviderProps ) {
+export function CarrinhoProvider({ children }: CarrinhoProviderProps ) {
   const [itensCarrinho, setItensCarrinho] = useState<Product[]>([])
   const [total, setTotal] = useState<number>(0)
 
@@ -117,4 +117,7 @@ function CarrinhoProvider({ children }: CarrinhoProviderProps ) {
   )
 }
 
-export default CarrinhoProvider
+export function useCarrinhoContext() {
+  const context = useContext(CarrinhoContext)
+  return context
+}

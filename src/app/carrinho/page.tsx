@@ -1,13 +1,12 @@
 'use client'
 
 import "./carrinho.css"
-import { useContext } from "react"
-import { CarrinhoContext } from "@/contexts/CarrinhoContext"
+import { useCarrinhoContext } from "@/contexts/CarrinhoContext"
 import { converterMoeda } from "@/config/currency" 
 import { CardProduct } from "@/components/cart-product/CartProduct"
 
 export default function Carrinho() {
-  const { itensCarrinho, total } = useContext(CarrinhoContext)
+  const { itensCarrinho, total } = useCarrinhoContext()
 
   return (
     <section className="container carrinho">

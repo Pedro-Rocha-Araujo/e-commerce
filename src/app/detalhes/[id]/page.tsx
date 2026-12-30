@@ -1,21 +1,20 @@
 'use client'
 
 import { useParams } from "next/navigation"
-import { useState, useEffect, useContext } from "react"
-import api from "@/config/api"
+import { useState, useEffect } from "react"
 import "./detalhes.css"
-import { ProdutoInterface } from "@/interfaces"
-import { CarrinhoContext } from "@/contexts/CarrinhoContext"
+import { Product } from "@/interfaces"
+import { useCarrinhoContext } from "@/contexts/CarrinhoContext"
 import { toast } from "react-toastify"
 import { converterMoeda } from "@/config/currency"
 import { Loading } from "@/components/loading/Loading"
 import { getProduct } from "@/actions/productActions"
 
 export default function Detalhes() {
-  const [produto, setProduto] = useState<ProdutoInterface | null>(null)
+  const [produto, setProduto] = useState<Product | null>(null)
   const [loading, setLoading] = useState<boolean>(true)
 
-  const { adicionarProduto } = useContext(CarrinhoContext)
+  const { adicionarProduto } = useCarrinhoContext()
 
   const { id } = useParams()
 
