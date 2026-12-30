@@ -12,51 +12,6 @@ div.produtos {
   gap: 1rem;
 }
 
-div.produto {
-  position: relative;
-  box-sizing: border-box;
-  min-width: 0;
-  background-color: #ddd;
-  width: 100%;
-  border-radius: 0.5rem;
-  padding: 0.6rem;
-  box-shadow: -2px 2px 3px 1px #0000003f;
-  transition: all 0.2s;
-}
-
-div.produto:hover {
-  transform: scale(1.01);
-  cursor: pointer;
-}
-
-div.produto h3 {
-   font-weight: 600;
-  font-size: clamp(0.95rem, 4vw, 1rem);
-  margin-top: 0.2rem;
-
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  
-}
-
-div.produto .preco {
-  background-color: rgb(111, 0, 255);
-  color: #fff;
-  padding: 0.2rem 0.4rem;
-  border-radius:  0 0.5rem 0 0;
-  position: absolute;
-  top: 0.6rem;
-  right: 0.6rem;
-}
-
-div.produto img {
-  width: 100%;
-  aspect-ratio: 1/1;
-  border-radius: 0.5rem;
-  object-fit: cover;
-}
-
 @media screen and (max-width: 1600px) {
   div.produtos {
     grid-template-columns: 1fr 1fr 1fr 1fr 1fr;

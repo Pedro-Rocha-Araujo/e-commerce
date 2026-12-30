@@ -2,25 +2,21 @@
 
 import "./home.css"
 import { useEffect, useState } from "react"
-import { useRouter } from "next/navigation"
-import { ProdutoInterface } from "@/interfaces"
-import { toast } from "react-toastify" 
-import { converterMoeda } from "@/config/currency"
+import { Product } from "@/interfaces"
 import { Loading } from "@/components/loading/Loading"
 import { getProducts } from "@/actions/productActions"
+import { ListProduct } from "@/components/list-product/ListProduct"
 
 export default function Home() {
-  const [produtos, setProdutos] = useState<ProdutoInterface[]>()
+  const [produtos, setProdutos] = useState<Product[]>()
   const [loading, setLoading] = useState<boolean>(true)
-
-  const router = useRouter()
 
   useEffect(()=> {
     async function handleGetProdutos() {
       setLoading(true)
       const response = await getProducts()
       if(!response.success) {
-        toast.error(response.message)
+        setLoading(false)
         return
       }
       setProdutos(response.data)
@@ -28,15 +24,6 @@ export default function Home() {
     }
     handleGetProdutos()
   }, [])
-
-  function mostrarDetalhes(id: number) {
-    try {
-      router.push(`/detalhes/${id}`)
-    } catch(erro) {
-      console.log(erro)
-      toast.error("Erro ao encontrar o produto")
-    }
-  }
 
   if(loading) {
     return (
@@ -52,15 +39,12 @@ export default function Home() {
         <p className="erro">Erro ao carregar os produtos!</p>
       ) }
       <div className="produtos">
-        { produtos?.map((produto)=> {
+        { produtos?.map((product)=> {
           return (
-            <div onClick={()=>mostrarDetalhes(produto.id)} key={produto.id} className="produto">
-              <img 
-                src={produto.cover} 
-              />
-              <h3>{produto.title}</h3>
-              <span className="preco"> {converterMoeda(produto.price)}</span>
-            </div>
+            <ListProduct 
+              key={product.id}
+              product={product}
+            />
           )
         }) }
 
