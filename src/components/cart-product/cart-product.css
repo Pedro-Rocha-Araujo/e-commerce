@@ -1,0 +1,66 @@
+div.item-carrinho {
+  background-color: #ddd;
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem;
+  padding: 0.8rem 0.5rem;
+  border-radius: 0.5rem;
+  box-shadow: -2px 2px 2px 1px #0000004f;
+}
+
+div.item-carrinho h3 {
+  font-size: clamp(0.9rem, 4vw, 1.05rem);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+div.item-carrinho h3:hover {
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+div.infos-produto {
+  display: flex;
+  align-items: start;
+  gap: 1rem;
+}
+
+div.infos-quantidade {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  align-items: end;
+}
+
+div.item-carrinho img {
+  width: 30%;
+  max-width: 150px;
+  border-radius: 0.5rem;
+  aspect-ratio: 1/1;
+  cursor: pointer;
+}
+
+div.botoes {
+  border-radius: 0.2rem;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+div.botoes button {
+  width: 1.5rem;
+  height: 1.5rem;
+  color: #fff;
+  background-color: #689195;
+}
+
+p.subtotal {
+  font-size: clamp(0.9rem, 3vw, 1.1rem);
+  padding-top: 0.5rem;
+  margin-left: 0.5rem
+}

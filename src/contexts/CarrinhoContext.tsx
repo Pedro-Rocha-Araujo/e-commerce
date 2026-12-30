@@ -4,13 +4,13 @@ import { createContext } from "react";
 import { useState } from "react";
 import { ReactNode } from "react";
 import { toast } from "react-toastify";
-import { ProdutoInterface } from "@/interfaces";
+import { Product } from "@/interfaces";
 
 interface CarrinhoInterface {
-  itensCarrinho: ProdutoInterface[],
+  itensCarrinho: Product[],
   qtdCarrinho: number,
-  adicionarProduto: (produto: ProdutoInterface)=>void,
-  removerProduto: (produto: ProdutoInterface)=>void,
+  adicionarProduto: (product: Product)=>void,
+  removerProduto: (product: Product)=>void,
   total: number
 }
 
@@ -21,10 +21,10 @@ interface CarrinhoProviderProps {
 export const CarrinhoContext = createContext({} as CarrinhoInterface) 
 
 function CarrinhoProvider({ children }: CarrinhoProviderProps ) {
-  const [itensCarrinho, setItensCarrinho] = useState<ProdutoInterface[]>([])
+  const [itensCarrinho, setItensCarrinho] = useState<Product[]>([])
   const [total, setTotal] = useState<number>(0)
 
-  function adicionarProduto(produto: ProdutoInterface) {
+  function adicionarProduto(produto: Product) {
     try {
       const indexProduto = itensCarrinho.findIndex((i)=> {
         return i.id === produto.id
@@ -62,7 +62,7 @@ function CarrinhoProvider({ children }: CarrinhoProviderProps ) {
     }
   }
 
-  function removerProduto(produto: ProdutoInterface) {
+  function removerProduto(produto: Product) {
     try {
       const indexProduto = itensCarrinho.findIndex((i)=> {
         return i.id === produto.id
@@ -96,7 +96,7 @@ function CarrinhoProvider({ children }: CarrinhoProviderProps ) {
     }
   }
 
-  function calcularTotal(itens: ProdutoInterface[]) {
+  function calcularTotal(itens: Product[]) {
     const array = itens
     const total = array.reduce((acumulador, valorAtual)=> {
       return acumulador + valorAtual.total

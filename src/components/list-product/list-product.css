@@ -16,14 +16,12 @@ div.produto:hover {
 }
 
 div.produto h3 {
-   font-weight: 600;
+  font-weight: 600;
   font-size: clamp(0.95rem, 4vw, 1rem);
   margin-top: 0.2rem;
-
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  
 }
 
 div.produto .preco {
